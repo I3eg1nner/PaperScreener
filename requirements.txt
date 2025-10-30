@@ -1,0 +1,12 @@
+# Core dependencies
+requests>=2.25.0
+python-dotenv>=0.19.0
+tavily-python>=0.3.0
+
+# Optional dependencies for enhanced functionality
+# Add these if you need specific versions
+# json (built-in)
+# os (built-in)
+# sys (built-in)
+# time (built-in)
+# datetime (built-in)

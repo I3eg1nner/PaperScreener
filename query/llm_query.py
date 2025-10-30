@@ -49,7 +49,7 @@ def build_title_prompt(title: str, topic: list, interests: list = None) -> str:
         Topics: {topic}
         Interests: {interests}
         
-        Determine if the paper is related to any of the topics or interests. 
+        Assess relevance to Topics first; if relevant, then assess relevance to Interests.
         Rules:
         1. Only output one of the following three answers: 
         - "yes" if it is clearly relevant, 
@@ -62,14 +62,14 @@ def build_title_prompt(title: str, topic: list, interests: list = None) -> str:
     """
     return prompt
 
-def build_abstract_prompt(abstract, topics, interests):
+def build_abstract_prompt(title, abstract, topics, interests):
     prompt = f"""
         You are an expert in computer science paper review.
         Given the abstract of a research paper and the following fields:
         Topics: {topics}
         Interests: {interests}
 
-        Determine if the paper is related to any of the topics or interests.
+        Assess relevance to Topics first; if relevant, then assess relevance to Interests.
         Rules:
         1. Only output one of the following three answers:
         - "yes" if it is clearly relevant,
@@ -78,6 +78,7 @@ def build_abstract_prompt(abstract, topics, interests):
         2. Do NOT provide any explanation, reasoning, or additional text.
         3. Output only the single answer.
 
+        Paper Title: "{title}"
         Paper Abstract:
             "{abstract}"
     """
